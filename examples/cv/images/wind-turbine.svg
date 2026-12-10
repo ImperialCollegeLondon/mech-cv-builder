@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <rect width="400" height="260" fill="#eef3f7"/>
+  <rect x="0" y="230" width="400" height="30" fill="#cfd8dc"/>
+  <polygon points="196,230 204,230 202,110 198,110" fill="#607d8b"/>
+  <rect x="190" y="102" width="26" height="14" rx="4" fill="#455a64"/>
+  <g transform="translate(193,109)" fill="#1f3a5f">
+    <path d="M0,-4 C6,-30 8,-70 2,-95 C-4,-70 -6,-30 0,-4 Z"/>
+    <path d="M0,-4 C6,-30 8,-70 2,-95 C-4,-70 -6,-30 0,-4 Z" transform="rotate(120)"/>
+    <path d="M0,-4 C6,-30 8,-70 2,-95 C-4,-70 -6,-30 0,-4 Z" transform="rotate(240)"/>
+  </g>
+  <circle cx="193" cy="109" r="6" fill="#263238"/>
+  <g stroke="#90a4ae" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M20,80 h60"/><path d="M30,110 h70"/><path d="M15,140 h55"/>
+  </g>
+  <text x="20" y="70" font-family="sans-serif" font-size="13" fill="#546e7a">wind</text>
+</svg>

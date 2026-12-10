@@ -1,0 +1,37 @@
+/* Theme "minimal": website style. Black and grey, lots of white space. */
+:root { --text: #111; --muted: #6b6b6b; --line: #e6e6e6; }
+* { box-sizing: border-box; }
+body {
+  max-width: 42rem; margin: 0 auto; padding: 0 1.5rem; color: var(--text); background: #fff;
+  font: 17px/1.7 "Open Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+main { padding: 2.5rem 0 3rem; }
+
+.site-header { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+.site-nav { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; flex: 1; }
+.site-nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+.site-nav a.current, .site-nav a:hover { color: var(--text); }
+.pdf-link { margin-left: auto; padding: .35rem .8rem; border: 1px solid var(--text); border-radius: 4px; color: var(--text); text-decoration: none; font-size: .85rem; white-space: nowrap; }
+.pdf-link:hover { background: var(--text); color: #fff; }
+.site-footer { padding: 1rem 0 2rem; font-size: .8rem; color: #aaa; border-top: 1px solid var(--line); }
+.site-footer a { color: inherit; }
+
+h1 { font-size: 2.2rem; font-weight: 400; margin: 0 0 .5rem; }
+h2 { font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 2.6rem 0 1rem; }
+h3 { font-size: 1rem; margin: 1.3rem 0 .2rem; }
+.entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-top: 1.3rem; }
+.entry-head h3 { margin: 0; }
+.entry-head p { margin: 0; color: var(--muted); font-size: .9rem; }
+.entry-head em { font-style: normal; }
+a { color: inherit; text-decoration-color: #bbb; text-underline-offset: 3px; }
+ul { padding-left: 1.1rem; list-style: "–  "; }
+li { margin: .2rem 0; }
+img { max-width: 100%; height: auto; }
+p > img:only-child { display: block; margin: 1rem 0; }
+figure { margin: 1.2rem 0; }
+figcaption { color: var(--muted); font-size: .88rem; }
+table { border-collapse: collapse; }
+td, th { padding: .3rem .6rem; border-bottom: 1px solid var(--line); text-align: left; }
+
+@media (max-width: 640px) { .site-header { flex-wrap: wrap; } }
+@media print { .site-header, .site-footer { display: none; } }

@@ -1,0 +1,39 @@
+# Reusable workflow: builds a student's CV (PDF + website) and publishes it with GitHub Pages.
+# Student repos call this from their own .github/workflows/build.yml.
+name: Build CV
+
+on:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Get the student's files
+        uses: actions/checkout@v7
+
+      - name: Get the builder (themes and build script)
+        uses: actions/checkout@v7
+        with:
+          repository: ImperialCollegeLondon/mech-cv-builder
+          path: .builder
+
+      - name: Install tools
+        uses: ./.builder/.github/actions/setup
+
+      - name: Build PDF and website, check the CV
+        run: python3 .builder/build.py --src . --out _site
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$pagetitle$</title>
+<link rel="stylesheet" href="${root}theme.css">
+</head>
+<body>
+<header class="site-header">
+<nav class="site-nav">
+$nav$
+</nav>
+$if(pdf)$<a class="pdf-link" href="${root}$pdf$">Download PDF</a>$endif$
+</header>
+<main>
+$body$
+</main>
+<footer class="site-footer">Made with <a href="https://github.com/ImperialCollegeLondon/mech-cv-builder">mech-cv-builder</a></footer>
+</body>
+</html>

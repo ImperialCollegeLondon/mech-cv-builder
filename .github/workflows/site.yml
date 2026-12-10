@@ -1,0 +1,45 @@
+# Builds this repo's own public website: the project pages in site/,
+# plus the example CV in every theme (examples/<theme>/).
+name: Project website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Build project pages
+        run: python3 build.py --src site --out _site --theme classic
+      - name: Build the example CV in every theme
+        run: |
+          for t in themes/*/; do
+            t=$(basename "$t")
+            python3 build.py --src examples/cv --out "_site/examples/$t" --theme "$t"
+          done
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

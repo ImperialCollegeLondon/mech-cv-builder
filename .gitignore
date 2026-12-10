@@ -1,0 +1,4 @@
+_site/
+.DS_Store
+.cv-build.typ
+__pycache__/

@@ -1,0 +1,37 @@
+/* Theme "modern": website style. Teal accent bars, dark header. */
+:root { --accent: #0f6e6e; --muted: #5f6368; --dark: #16202a; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: #1d1d1f; background: #fff;
+  font: 17px/1.65 Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+main { max-width: 50rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+.site-header { background: var(--dark); display: flex; align-items: center; gap: 1rem; padding: .7rem max(1.5rem, calc((100% - 47rem) / 2)); }
+.site-nav { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; flex: 1; }
+.site-nav a { color: #c9d1d9; text-decoration: none; font-size: .92rem; }
+.site-nav a.current, .site-nav a:hover { color: #fff; box-shadow: inset 0 -2px 0 var(--accent); }
+.pdf-link { margin-left: auto; padding: .4rem .9rem; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-size: .88rem; white-space: nowrap; }
+.site-footer { max-width: 50rem; margin: 0 auto; padding: 1rem 1.5rem 2rem; font-size: .8rem; color: #999; }
+.site-footer a { color: inherit; }
+
+h1 { font-size: 2.6rem; letter-spacing: -.02em; margin: .5rem 0 .4rem; }
+h2 { color: var(--accent); font-size: 1.2rem; margin: 2.4rem 0 .9rem; padding-left: .7rem; border-left: 4px solid var(--accent); }
+h3 { font-size: 1.05rem; font-weight: 600; margin: 1.3rem 0 .3rem; }
+.entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-top: 1.3rem; }
+.entry-head h3 { margin: 0; }
+.entry-head p { margin: 0; color: var(--accent); font-size: .92rem; }
+.entry-head em { font-style: normal; }
+a { color: var(--accent); }
+ul { padding-left: 1.2rem; }
+li { margin: .25rem 0; }
+li::marker { color: var(--accent); }
+img { max-width: 100%; height: auto; border-radius: 8px; }
+p > img:only-child { display: block; margin: 1rem 0; }
+figure { margin: 1.2rem 0; }
+figcaption { color: var(--muted); font-size: .9rem; }
+table { border-collapse: collapse; }
+td, th { padding: .3rem .6rem; border-bottom: 1px solid #e5e7eb; text-align: left; }
+
+@media (max-width: 640px) { .site-header { flex-wrap: wrap; } h1 { font-size: 2rem; } }
+@media print { .site-header, .site-footer { display: none; } }

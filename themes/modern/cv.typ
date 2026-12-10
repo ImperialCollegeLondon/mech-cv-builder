@@ -31,7 +31,7 @@
   text(weight: "semibold", size: 10pt, it.body))
 
 // ### Entry, followed by a line of *dates*
-#let entry(title, date) = block(above: 1em, below: 0.45em, sticky: true,
+#let entry(title, date) = block(above: 1em, below: 0.7em, sticky: true,
   grid(columns: (1fr, auto), column-gutter: 1em,
     text(weight: "semibold", size: 10pt, title),
     text(fill: accent, size: 9pt, { show emph: it => it.body; date })))

@@ -130,7 +130,7 @@ def check_cv(rel, text, pages):
             note("warning", f"Your PDF is {pages} pages. Most employers expect 1 to 2 pages: "
                             "cut or shorten the least relevant parts.", rel)
         else:
-            note("notice", f"Your PDF is {pages} page{'s' if pages != 1 else ''}. ", rel)
+            note("notice", f"Your PDF is {pages} page{'s' if pages != 1 else ''}: a good length.", rel)
 
 
 def build_pdf(src, out, home, theme_dir, name):

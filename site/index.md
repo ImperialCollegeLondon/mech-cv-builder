@@ -12,6 +12,7 @@ You'll update it every week as we cover new topics in the module, so by the end 
 ## Start here
 
 - **[Student guide](guide.md)**: getting set up and editing your CV, step by step.
+- **[Weekly topics](topics.md)**: what to add to your CV after each lecture.
 - **[Themes](themes.md)**: the designs you can choose from.
 
 ## Why GitHub?

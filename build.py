@@ -31,6 +31,7 @@ SKIP_FILES = {"license", "license.md", "license.txt"}
 EXAMPLE_TEXT = ["Alex Example", "alex.example", "Example Engineering", "Example School", "Example Shop"]
 PDF_IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 
+STAMP = str(int(__import__("time").time()))  # added to theme.css links so browsers fetch the new version
 notes = []  # (level, message, file) - level is "warning" or "notice"
 
 
@@ -247,7 +248,7 @@ def main():
         cmd = ["pandoc", "-f", "markdown", "-t", "html5", "-s", "--template", str(page_tpl),
                "--lua-filter", str(HERE / "lib" / "cv.lua"),
                "-M", f"pagetitle={title}" if title == name else f"pagetitle={title} | {name}",
-               "-M", "lang=en-GB", "-V", f"root={root}", "-V", f"nav={nav_html(menu, section, root)}",
+               "-M", "lang=en-GB", "-V", f"root={root}", "-V", f"stamp={STAMP}", "-V", f"nav={nav_html(menu, section, root)}",
                "-o", str(out / rel_out)]
         if pdf:
             cmd += ["-V", f"pdf={pdf}"]

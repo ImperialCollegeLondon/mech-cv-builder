@@ -23,7 +23,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - name: Build project pages
-        run: python3 build.py --src site --out _site --theme classic
+        run: |
+          python3 tools/topics.py site/topics.yml site/topics.md
+          python3 build.py --src site --out _site --theme classic
       - name: Build the example CV in every theme
         run: |
           for t in themes/*/; do

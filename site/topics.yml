@@ -1,0 +1,42 @@
+# Weekly topics for the CV module.
+# Edit this file on GitHub (pencil icon) to change topics, dates or tasks. The project website
+# (Weekly topics page) and the staff dashboard both update from it.
+#
+# date:  the lecture day, YYYY-MM-DD. The topic's week runs from this date until the next lecture.
+# topic: shown to students and as a column on the dashboard.
+# task:  one line telling students what to do on their CV that week (drafted by Claude; edit freely).
+
+cohort: 2027
+
+weeks:
+  - date: 2027-01-07
+    topic: CV basics
+    task: Replace all the example text with your own details. Get your name, contact details, education and experience in.
+
+  - date: 2027-01-14
+    topic: Decisions
+    task: Decide what kind of role you're aiming for, and write a two-line Profile that says so.
+
+  - date: 2027-01-21
+    topic: Quality
+    task: Turn each bullet point into an achievement (what you did, and the result, with numbers if you can). Check spelling and date formats.
+
+  - date: 2027-01-28
+    topic: EDI
+    task: Add an example of working with people from different backgrounds, or of making something more inclusive. Check your wording is inclusive.
+
+  - date: 2027-02-04
+    topic: Teamwork
+    task: Add a teamwork example. Say what the team did, what your role was, and how you helped it work.
+
+  - date: 2027-02-11
+    topic: Leadership; communication
+    task: Add an example of leading something, and one of communicating (a presentation, report or outreach). Consider an extra web page about one of them.
+
+  - date: 2027-02-18
+    topic: Ethics
+    task: Add an example where you considered ethics, safety or sustainability in your work. Make sure everything on your CV is accurate.
+
+  - date: 2027-02-25
+    topic: Overall improvements
+    task: Read your whole CV as an employer would. Get feedback from a friend, cut it to 2 pages, and make your website public when you're happy.

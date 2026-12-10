@@ -42,6 +42,8 @@ Can't find it, or it expired? Tell us in class and we'll send a new one.
 
 About a minute later your PDF and website are updated.
 
+**Every week:** after each lecture, update your CV with what you've learned. See the [weekly topics](topics.md).
+
 The basics of the format:
 
 ```

@@ -2,3 +2,4 @@ _site/
 .DS_Store
 .cv-build.typ
 __pycache__/
+site/topics.md

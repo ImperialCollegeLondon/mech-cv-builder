@@ -68,13 +68,35 @@ Every time you commit, your CV is checked automatically: length, leftover exampl
 
 A red ❌ means the build failed. Usually it's your last change: look at it again, or undo it. If you're stuck, ask in class.
 
-## 7. Go further
+## 7. Get help from GitHub Copilot
+
+GitHub has an AI assistant, **Copilot**, built in. It can draft and improve your CV with you. As a student it's free: get the [GitHub Student Developer Pack](https://education.github.com/pack) (see step 1). There's also a free version with a monthly limit.
+
+**How:** open `cv.md` in your repository, then click the **Copilot** icon at the top of the page and ask in plain English. Copy the suggestions you like into your file (pencil ✏️), then commit as usual.
+
+**Things to ask:**
+
+- "Rewrite the bullet points in my Experience section to start with strong action verbs, and keep them to one line each."
+- "Check cv.md for spelling, grammar and consistent date formats."
+- "I'm applying for a summer placement in aerospace design. What should I emphasise or cut?"
+- "Here are my notes about my Formula Student work: … Turn them into a project page in the same Markdown style as cv.md."
+- "My CV is 3 pages. Suggest what to shorten to get it to 2."
+- "My build failed with this message: … What's wrong in cv.md?"
+- "How do I add a picture with a caption to a page?"
+
+**Your responsibility:**
+
+- **Check every word.** Copilot can invent things that sound good but aren't true. Never let it add skills, grades or experience you don't have: an interviewer will ask you about them.
+- **Keep your own voice.** Employers read a lot of AI-written CVs. Make the final version sound like you.
+- **Don't paste in other people's personal details**, or anything confidential from a placement.
+
+## 8. Go further
 
 - **Change the design:** edit the first line of `cv.md`, e.g. `<!-- theme: modern -->`. See the [themes](themes.md).
 - **Add pages:** any new `.md` file becomes a page on your website, linked from the menu. Use them to show projects, work experience, a portfolio… whatever helps you. Click **Add file → Create new file**, call it e.g. `formula-student.md`, and start it with `# Formula Student`.
 - **Add pictures:** open the `images` folder, click **Add file → Upload files**. Then show a picture with `![What it shows](images/my-picture.jpg)`.
 - **Make your own design:** see [Make your own theme](https://github.com/ImperialCollegeLondon/mech-cv-builder#make-your-own-theme). Good ones can be shared with everyone.
 
-## 8. Make your website public (when you're ready)
+## 9. Make your website public (when you're ready)
 
 In your repository: **Settings → Pages → Visibility → Public**. Your files stay private. Only the website becomes public, so you can put its link on LinkedIn or in applications.

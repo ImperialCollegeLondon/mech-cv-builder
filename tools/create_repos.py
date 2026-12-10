@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Create one private CV repo per student, from the template, and invite them.
 
-  python3 create_repos.py responses.csv --cohort 2027          # dry run: shows what would happen
-  python3 create_repos.py responses.csv --cohort 2027 --go     # does it
+  python3 create_repos.py responses.xlsx --cohort 2027          # dry run: shows what would happen
+  python3 create_repos.py responses.xlsx --cohort 2027 --go     # does it
 
 Needs the GitHub CLI (`gh`), logged in as someone who can create repos in the org.
 
-INPUT: a CSV with a header row, e.g. a Microsoft Forms export saved as CSV.
+INPUT: the Microsoft Forms results workbook (.xlsx), or any CSV with a header row.
 Columns are found by their heading, so you don't need to rename them:
   name    - heading containing "name" + "cv" (e.g. "Name as displayed on CV"), or just "name"
   github  - heading containing "github"
@@ -21,6 +21,9 @@ For each new student it:
   3. turns on GitHub Pages (private) and puts the website link on the repo page
   4. adds .cv/id.yml (cohort, name, GitHub username), which starts the first build
   5. invites the student as admin of their repo
+
+Staff: --staff alice,bob adds those GitHub users as admins of every student repo (new and existing),
+so other staff can help and act as backup.
 
 Safe to re-run, e.g. a week later. For repos that already exist it checks the invite:
 already accepted -> nothing to do; pending -> nothing to do; expired or missing -> invites again.
@@ -72,9 +75,24 @@ def clean_github(u):
     return u.lstrip("@").strip()
 
 
-def read_students(path):
+def read_rows(path):
+    """Rows as dicts, from a .csv or an Excel .xlsx file (e.g. the Forms results workbook)."""
+    if path.suffix.lower() in (".xlsx", ".xlsm"):
+        try:
+            import openpyxl
+        except ImportError:
+            sys.exit("Reading .xlsx needs openpyxl (pip3 install openpyxl), or save the file as CSV.")
+        ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
+        values = [["" if v is None else str(v) for v in r] for r in ws.iter_rows(values_only=True)]
+        if not values:
+            return []
+        return [dict(zip(values[0], r)) for r in values[1:] if any(c.strip() for c in r)]
     with path.open(newline="", encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+        return list(csv.DictReader(f))
+
+
+def read_students(path):
+    rows = read_rows(path)
     if not rows:
         sys.exit("The CSV is empty.")
     heads = list(rows[0].keys())
@@ -136,6 +154,15 @@ def invite(full, github, old_invite_id=None):
     if old_invite_id:
         gh_api(f"repos/{full}/invitations/{old_invite_id}", "DELETE")
     return gh_api(f"repos/{full}/collaborators/{github}", "PUT", {"permission": "admin"})
+
+
+def staff_missing(full, staff):
+    """Staff who are neither collaborators nor have a live invite on this repo."""
+    if not staff:
+        return []
+    ok, invs = gh_api(f"repos/{full}/invitations")
+    pending = {i["invitee"]["login"].lower() for i in invs if not i.get("expired")} if ok else set()
+    return [u for u in staff if u.lower() not in pending and not gh_api(f"repos/{full}/collaborators/{u}")[0]]
 
 
 def check(student, org):
@@ -203,9 +230,11 @@ def main():
     ap.add_argument("--org", default="ImperialCollegeLondon")
     ap.add_argument("--template", default="ImperialCollegeLondon/mech-cv-template")
     ap.add_argument("--log", type=Path, help="log CSV (default: created_repos.csv next to the input)")
+    ap.add_argument("--staff", default="", help="comma-separated GitHub usernames to add as admins")
     ap.add_argument("--go", action="store_true", help="actually do it (default: dry run)")
     a = ap.parse_args()
 
+    staff = [u.strip() for u in a.staff.split(",") if u.strip()]
     students, problems = read_students(a.csv)
     repos = [s["repo"] or repo_name(s["name"]) for s in students]
     dupes = sorted({r for r in repos if repos.count(r) > 1})
@@ -232,26 +261,35 @@ def main():
                 counts["problem"] += 1
                 print(f"  ! {label}: {detail}")
                 continue
-            if action == "nothing":
+            missing = staff_missing(full, staff) if action != "create" else staff
+            extra = f"; staff to add: {', '.join(missing)}" if missing else ""
+            if action == "nothing" and not missing:
                 counts["nothing"] += 1
                 print(f"  - {label}: {detail}")
                 continue
             if not a.go:
-                counts["created" if action == "create" else "invited"] += 1
-                print(f"  + {label}: would " + ("create and invite" if action == "create"
-                                                 else f"invite again (invite {detail[0]})"))
+                if action != "nothing":
+                    counts["created" if action == "create" else "invited"] += 1
+                what = {"create": "create and invite", "nothing": f"{detail}"}.get(
+                    action, f"invite again (invite {detail[0] if detail else ''})")
+                print(f"  + {label}: would {what}{extra}" if action != "nothing" else f"  + {label}: {what}{extra}")
                 continue
             url = ""
             try:
                 if action == "create":
                     url, result = create(s, repo, a.org, a.template, a.cohort)
                     counts["created"] += 1
+                elif action == "nothing":
+                    result = detail
                 else:
                     ok, data = invite(full, s["github"], detail[1])
                     if not ok:
                         raise RuntimeError(f"invite FAILED: {data.get('message')}")
                     result = f"invited again (invite was {detail[0]})"
                     counts["invited"] += 1
+                for u in missing:
+                    ok, data = gh_api(f"repos/{full}/collaborators/{u}", "PUT", {"permission": "admin"})
+                    result += f", staff {u} " + ("invited" if ok else f"FAILED: {data.get('message')}")
                 print(f"  + {label}: {result}")
             except RuntimeError as e:
                 result = f"ERROR: {e}"

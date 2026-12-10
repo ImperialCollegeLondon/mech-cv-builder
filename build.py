@@ -29,6 +29,8 @@ DEFAULT_THEME = "classic"
 SKIP_DIRS = {"themes", "_site", "node_modules"}
 SKIP_FILES = {"license", "license.md", "license.txt"}
 EXAMPLE_TEXT = ["Alex Example", "alex.example", "Example Engineering", "Example School", "Example Shop"]
+EXAMPLE_PAGE_TEXT = "Our turbine produced 4.2 W"  # from the template's example page, wind-turbine.md
+NOT_PAGES = {"readme.md", "license.md", "agents.md", "claude.md", "copilot-instructions.md"}
 PDF_IMAGE_TYPES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp"}
 
 STAMP = str(int(__import__("time").time()))  # added to theme.css links so browsers fetch the new version
@@ -59,7 +61,7 @@ def find_pages(src, out):
         dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d not in SKIP_DIRS
                          and (root / d).resolve() != out)
         for f in sorted(files):
-            if f.lower().endswith(".md") and f.lower() not in {"readme.md", "license.md"}:
+            if f.lower().endswith(".md") and f.lower() not in NOT_PAGES:
                 pages.append((root / f).relative_to(src))
     return pages
 
@@ -105,6 +107,9 @@ def check_markdown(src, rel, text):
         elif path.suffix.lower() not in PDF_IMAGE_TYPES:
             note("warning", f"`{target}` is a {path.suffix} file, which the PDF can't show. "
                             "Use JPG or PNG.", rel)
+    if EXAMPLE_PAGE_TEXT in body:
+        note("warning", f"{rel} is still the example page from the template. Rewrite it about one of "
+                        "your own projects (and rename it), or delete it and its link in cv.md.", rel)
     for m in re.finditer(r"(?<!!)\[[^\]]*\]\(\s*<?([^)\s>#]+\.md)", body):
         if not ((src / rel).parent / m.group(1)).exists():
             note("warning", f"Link to a page that doesn't exist: `{m.group(1)}`.", rel)

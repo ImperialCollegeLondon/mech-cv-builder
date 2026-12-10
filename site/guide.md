@@ -11,24 +11,29 @@ Everything happens in your web browser. You don't need to install anything.
 
 Tip: add your Imperial email to your account (**Settings → Emails**). Then you can apply for the free [GitHub Student Developer Pack](https://education.github.com/pack).
 
-## 2. Link your account to Imperial
+## 2. Tell us your GitHub username
 
-1. Go to [github.com/orgs/ImperialCollegeLondon/sso](https://github.com/orgs/ImperialCollegeLondon/sso).
-2. Sign in with your usual Imperial login.
+Fill in this form. Sign in with your Imperial account if asked.
 
-You may be asked to do this again from time to time. It's normal.
+**[Open the form in a new tab](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=B3WJK4zudUWDC0-CZ8PTBxVHWEVn8ilBnIwsKLgAKmBURDVFNzk0SFJIRUNZQ000MDBBWUozSUxDQi4u)** if it doesn't show below.
 
-## 3. Tell us your GitHub username
+<iframe src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=B3WJK4zudUWDC0-CZ8PTBxVHWEVn8ilBnIwsKLgAKmBURDVFNzk0SFJIRUNZQ000MDBBWUozSUxDQi4u&embed=true" title="CV repository sign-up form" style="width:100%; height:640px; border:1px solid #ddd; border-radius:6px;" allowfullscreen></iframe>
 
-Fill in the form your lecturer gives you, with your name as you'd like it on your CV and your GitHub username.
+## 3. Accept your invitation
 
-## 4. Accept your invitation
+We'll create your CV repository, usually during the class, and GitHub will send you an invitation. Accept it **within 7 days**: invitations expire.
 
-A day or two later you'll get an email from GitHub inviting you to a repository called something like `alex-example-cv`. Click **View invitation**, then **Accept invitation**.
+The quickest way is to go straight to it. Use your name as you gave it in the form, in lower case, with hyphens and no accents:
 
-You can also find it at [github.com/notifications](https://github.com/notifications).
+`https://github.com/ImperialCollegeLondon/your-name-cv/invitations`
 
-## 5. Edit your CV
+For example, Lewis Hamilton → `github.com/ImperialCollegeLondon/lewis-hamilton-cv/invitations`. Click **Accept invitation**.
+
+Or look for the email from GitHub ("…invited you to collaborate"). Check your junk folder too.
+
+Can't find it, or it expired? Tell us in class and we'll send a new one.
+
+## 4. Edit your CV
 
 1. Open your repository and click **`cv.md`**.
 2. Click the **pencil ✏️** (top right of the file).
@@ -48,13 +53,13 @@ The basics of the format:
 **bold**  *italic*  [a link](https://example.com)
 ```
 
-## 6. See your website and PDF
+## 5. See your website and PDF
 
 - Your website link is on your repository page, under **About** on the right.
 - Click **Download PDF** on your website.
 - At first your website is **private**: only you and the module staff can see it.
 
-## 7. Read your feedback
+## 6. Read your feedback
 
 Every time you commit, your CV is checked automatically: length, leftover example text, missing images and so on.
 
@@ -63,13 +68,13 @@ Every time you commit, your CV is checked automatically: length, leftover exampl
 
 A red ❌ means the build failed. Usually it's your last change: look at it again, or undo it. If you're stuck, ask in class.
 
-## 8. Go further
+## 7. Go further
 
 - **Change the design:** edit the first line of `cv.md`, e.g. `<!-- theme: modern -->`. See the [themes](themes.md).
 - **Add pages:** any new `.md` file becomes a page on your website, linked from the menu. Use them to show projects, work experience, a portfolio… whatever helps you. Click **Add file → Create new file**, call it e.g. `formula-student.md`, and start it with `# Formula Student`.
 - **Add pictures:** open the `images` folder, click **Add file → Upload files**. Then show a picture with `![What it shows](images/my-picture.jpg)`.
 - **Make your own design:** see [Make your own theme](https://github.com/ImperialCollegeLondon/mech-cv-builder#make-your-own-theme). Good ones can be shared with everyone.
 
-## 9. Make your website public (when you're ready)
+## 8. Make your website public (when you're ready)
 
 In your repository: **Settings → Pages → Visibility → Public**. Your files stay private. Only the website becomes public, so you can put its link on LinkedIn or in applications.

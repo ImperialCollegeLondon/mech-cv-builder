@@ -11,6 +11,8 @@ jobs:
     steps:
       - name: Get the student's files
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # full history: tailored PDFs use the CV's commit time, so they only change when the CV does
 
       - name: Get the builder (themes and build script)
         uses: actions/checkout@v7
@@ -22,7 +24,31 @@ jobs:
         uses: ./.builder/.github/actions/setup
 
       - name: Build PDF and website, check the CV
-        run: python3 .builder/build.py --src . --out _site
+        run: python3 .builder/build.py --src . --out _site --apps-out _applications
+
+      # Tailored CVs (applications/<job>/cv.md) are private: their PDFs go back into the student's
+      # private repo, next to the CV, and never onto the website. Needs "contents: write" in the
+      # student's build.yml; without it the PDFs are skipped with a notice.
+      - name: Save tailored CV PDFs in the repo (private)
+        run: |
+          [ -d _applications ] || { echo "No tailored CVs"; exit 0; }
+          for d in _applications/*/; do
+            job=$(basename "$d")
+            # remove our own old PDFs (e.g. after a name change), never the student's other files
+            for old in applications/"$job"/*-CV.pdf; do
+              [ -e "$old" ] && [ ! -e "$d$(basename "$old")" ] && git rm -q "$old"
+            done
+            cp "$d"*.pdf "applications/$job/"
+          done
+          git add applications/*/*-CV.pdf
+          if git diff --cached --quiet; then echo "Tailored CV PDFs are up to date"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Update tailored CV PDFs"
+          if git pull -q --rebase && git push -q; then
+            echo "::notice::Your tailored CV PDFs are saved in the applications folder."
+          else
+            echo "::notice::Couldn't save your tailored CV PDFs this time. They'll be saved on your next commit."
+          fi
 
       - uses: actions/upload-pages-artifact@v5
         with:

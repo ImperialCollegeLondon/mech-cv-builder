@@ -63,7 +63,7 @@ The basics of the format:
 
 ## 6. Read your feedback
 
-Every time you commit, your CV is checked automatically: length, leftover example text, missing images and so on.
+Every time you commit, your CV is checked automatically: length (up to 3 pages for your master CV, 2 for a tailored one), leftover example text, missing images and so on.
 
 1. Click the ✅ or ❌ next to your latest commit (or the **Actions** tab).
 2. Click the latest run, then scroll down to **CV feedback**.
@@ -92,13 +92,28 @@ GitHub has an AI assistant, **Copilot**, built in. It can draft and improve your
 - **Keep your own voice.** Employers read a lot of AI-written CVs. Make the final version sound like you.
 - **Don't paste in other people's personal details**, or anything confidential from a placement.
 
-## 8. Go further
+## 8. Tailor your CV for each job
+
+Your `cv.md` is your **master CV**: everything you've done (up to 3 pages). Employers want a short CV that fits *their* job. So for each application, make a **tailored CV** of 2 pages at most, drawn from your master.
+
+1. Open the `applications` folder in your repository and click **Add file → Create new file**.
+2. Type a folder and file name, e.g. `rolls-royce-graduate-design/job.md`, and paste in the job advert. Commit.
+3. Ask Copilot (step 7): *"Using my cv.md and applications/rolls-royce-graduate-design/job.md, write a tailored 2-page CV as applications/rolls-royce-graduate-design/cv.md. Use only facts from my master CV."*
+4. Create `cv.md` in the same folder with the result, check every word, and commit.
+
+About a minute later your tailored PDF appears in that folder, ready to send.
+
+- **Private:** nothing in `applications` ever appears on your website.
+- **Feedback** for each tailored CV: length, anything that **isn't in your master CV** (check it's true, then add it to your master too), and important words from the job advert that your CV doesn't mention.
+- Keep the folder after you apply. It's exactly what you sent, so read it again before an interview.
+
+## 9. Go further
 
 - **Change the design:** edit the first line of `cv.md`, e.g. `<!-- theme: modern -->`. See the [themes](themes.md).
 - **Add pages:** any new `.md` file becomes a page on your website, linked from the menu. Use them to show projects, work experience, a portfolio… whatever helps you. Click **Add file → Create new file**, call it e.g. `formula-student.md`, and start it with `# Formula Student`.
 - **Add pictures:** open the `images` folder, click **Add file → Upload files**. Then show a picture with `![What it shows](images/my-picture.jpg)`.
 - **Make your own design:** see [Make your own theme](https://github.com/ImperialCollegeLondon/mech-cv-builder#make-your-own-theme). Good ones can be shared with everyone.
 
-## 9. Make your website public (when you're ready)
+## 10. Make your website public (when you're ready)
 
 In your repository: **Settings → Pages → Visibility → Public**. Your files stay private. Only the website becomes public, so you can put its link on LinkedIn or in applications.

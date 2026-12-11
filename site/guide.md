@@ -2,10 +2,31 @@
 
 Everything you need, in one place. Everything happens in your web browser: you don't need to install anything.
 
-- **Getting started:** [1. Create a GitHub account](#create-a-github-account) · [2. Tell us your username](#tell-us-your-github-username) · [3. Accept your invitation](#accept-your-invitation)
-- **Your CV:** [4. Edit your CV](#edit-your-cv) · [5. Website and PDF](#see-your-website-and-pdf) · [6. Feedback](#read-your-feedback) · [7. Copilot](#get-help-from-github-copilot)
-- **Every week:** [8. Weekly topics](#every-week-weekly-topics)
-- **Going further:** [9. Extra pages and pictures](#add-pages-and-pictures) · [10. Tailor your CV for each job](#tailor-your-cv-for-each-job) · [11. Change the design](#change-the-design) · [12. Go public](#make-your-website-public)
+## Contents
+
+**Getting started**
+
+1. [Create a GitHub account](#create-a-github-account)
+2. [Tell us your GitHub username](#tell-us-your-github-username)
+3. [Accept your invitation](#accept-your-invitation)
+
+**Your CV**
+
+4. [Edit your CV](#edit-your-cv)
+5. [See your website and PDF](#see-your-website-and-pdf)
+6. [Read your feedback](#read-your-feedback)
+7. [Get help from GitHub Copilot](#get-help-from-github-copilot)
+
+**Every week**
+
+8. [Weekly topics](#every-week-weekly-topics)
+
+**Going further**
+
+9. [Add pages and pictures](#add-pages-and-pictures)
+10. [Tailor your CV for each job](#tailor-your-cv-for-each-job)
+11. [Change the design](#change-the-design)
+12. [Make your website public](#make-your-website-public)
 
 ## 1. Create a GitHub account
 

@@ -2,21 +2,16 @@
 
 **For Mechanical Engineering students at Imperial College London.**
 
-Manage your CV in your own GitHub repository. You edit simple text files, with AI assistance. Every time you save a change, it turns into a **PDF** to send to employers and your own **website**, with extra pages about your projects, experience or anything else you want to show.
+Manage your CV in your own GitHub repository. You edit simple text files, with AI assistance. Every time you save a change, it turns into:
 
-## Contents
+- a **PDF** to send to employers, and
+- your own **website**: your CV, plus extra pages about your projects, experience or anything else you want to show.
 
-- **[Student guide](guide.md)**: everything you need, step by step
-  - [Getting started](guide.md#create-a-github-account): GitHub account, sign-up form, invitation
-  - [Edit your CV](guide.md#edit-your-cv), then see your [website and PDF](guide.md#see-your-website-and-pdf) and your [feedback](guide.md#read-your-feedback)
-  - [Get help from GitHub Copilot](guide.md#get-help-from-github-copilot)
-  - [Add pages and pictures](guide.md#add-pages-and-pictures)
-  - [Tailor your CV for each job](guide.md#tailor-your-cv-for-each-job) (we recommend this!)
-  - [Make your website public](guide.md#make-your-website-public)
-- **[Weekly topics](topics.md)**: update your CV every week as we cover new topics in the module
-- **[Themes](themes.md)**: choose a design for your CV
+You should update your CV every week as we cover new topics in the module. You can also create tailored CVs for specific jobs (we recommend this!)
 
-Your repository and website start **private**: only you and the module staff can see them. You choose if and when to make your website public.
+Initially this repository is _private_, so your PDF CVs and website are not visible to anyone except those with repository access. You can optionally make it public (see step 12 in the guide).
+
+For next steps, see the **[Student guide](guide.md)** getting set up and editing your CV, step by step.
 
 ## For other staff
 

@@ -42,19 +42,11 @@ def page(cohort, weeks):
              "3. **Practise the interview question.** Interviewers pick something from your CV and ask you to "
              "tell them more. Prepare a 2-minute answer about your project using **STAR**, and say it out loud.",
              "",
-             "## Overview", "",
-             "| Week | Lecture | Topic |", "|---|---|---|"]
+             "| Lecture | Topic | Interview question to practise | Self-study |",
+             "|------|----------|------------------------------|------------------------------|"]
     for w in weeks:
-        lines.append(f"| {w['n']} | {w['date']:%a %-d %b} | [{w['topic']}](#week-{w['n']}) |")
-    for w in weeks:
-        lines += ["", f"## Week {w['n']}: {w['topic']} {{#week-{w['n']}}}", "",
-                  f"*Lecture: {w['date']:%A %-d %B %Y}*", ""]
-        for one, many, items in (("Interview question", "Interview questions", w["questions"]),
-                                 ("Self-study", "Self-study", w["self_study"])):
-            if len(items) == 1:
-                lines += [f"**{one}:** {items[0]}", ""]
-            elif items:
-                lines += [f"**{many}:**", ""] + [f"- {x}" for x in items] + [""]
+        cells = ["<br><br>".join(x.replace("|", "\\|") for x in items) for items in (w["questions"], w["self_study"])]
+        lines.append(f"| {w['date']:%-d %b} | **{w['topic']}** | {cells[0]} | {cells[1]} |")
     lines += ["",
               "## Answering with STAR", "",
               "- **Situation:** where and when? Set the scene in a sentence or two.",

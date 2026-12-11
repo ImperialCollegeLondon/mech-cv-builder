@@ -7,6 +7,7 @@
 # question: the interview question(s) to practise that week. One, or a list of several.
 # self_study: (optional) an activity for students to do that week. One, or a list of several.
 #           Markdown works, e.g. [a link](https://example.com). Leave it out if there isn't one.
+#           (The self-study lines below are Claude's placeholders: replace them, and the [link to add] bits.)
 
 cohort: 2027
 
@@ -14,33 +15,41 @@ weeks:
   - date: 2027-01-07
     topic: CV basics
     question: How was the video interview for you, and where do you think you could improve?
+    self_study: "Do a practice video interview online, and update your CV with what you learned in the lecture. [link to add]"
 
   - date: 2027-01-14
     topic: Decisions in engineering
     question: Tell me about a time you had to make an engineering decision without all the information you wanted. How did you decide, and what happened?
+    self_study: "Watch a short video on engineering decision-making, then add a decision you made to one of your project pages. [link to add]"
 
   - date: 2027-01-21
     topic: Quality engineering
     question: What procedures do you use to ensure that your engineering designs meet quality standards?
+    self_study: "Read an article on quality in engineering (e.g. design reviews, tolerances, testing). [link to add]"
 
   - date: 2027-01-28
     topic: EDI in engineering
     question: Tell me about a time you worked with people whose backgrounds or views were different from yours. How did you make sure everyone could contribute?
+    self_study: "Watch a video on EDI in engineering, and note one example from your own experience. [link to add]"
 
   - date: 2027-02-04
     topic: Teamwork
     question: Describe a team project that didn't go to plan. What was your role, and what did you do about it?
+    self_study: "Update the project on your CV that best shows teamwork, and write its web page. [link to add]"
 
   - date: 2027-02-11
     topic: Leadership; communication
     question:
       - Tell me about a time you led a group towards a goal. What did you do to get everyone on board?
       - Describe a time you used assertive communications skills to ensure a successful project outcome.
+    self_study: "Read an article on communicating technical work to non-specialists. [link to add]"
 
   - date: 2027-02-18
     topic: Ethics in engineering
     question: Are there limits to what kind of project you would work on as an engineer?
+    self_study: "Read an engineering ethics case study, e.g. from the Royal Academy of Engineering. [link to add]"
 
   - date: 2027-02-25
     topic: Overall improvements
     question: What projects have you worked on outside of your education, and how have they helped you develop as an engineer?
+    self_study: "Ask a friend or Copilot to review your whole CV and website, then make your final improvements. [link to add]"

@@ -12,7 +12,7 @@ cohort: 2027
 weeks:
   - date: 2027-01-07
     topic: CV basics
-    question: Talk me through your CV.
+    question: How was the video interview for you, and where do you think you could improve?
 
   - date: 2027-01-14
     topic: Decisions in engineering
@@ -20,7 +20,7 @@ weeks:
 
   - date: 2027-01-21
     topic: Quality engineering
-    question: Describe a time you found a mistake or a defect in your own or your team's work. What did you do, and how did you stop it happening again?
+    question: What procedures do you use to ensure that your engineering designs meet quality standards?
 
   - date: 2027-01-28
     topic: EDI in engineering
@@ -34,12 +34,12 @@ weeks:
     topic: Leadership; communication
     question:
       - Tell me about a time you led a group towards a goal. What did you do to get everyone on board?
-      - Describe a time you explained something technical to someone without a technical background.
+      - Describe a time you used assertive communications skills to ensure a successful project outcome.
 
   - date: 2027-02-18
     topic: Ethics in engineering
-    question: Tell me about a time you had an ethical, safety or sustainability concern about a project. What did you do?
+    question: Are there limits to what kind of project you would work on as an engineer?
 
   - date: 2027-02-25
     topic: Overall improvements
-    question: Why should we hire you?
+    question: What projects have you worked on outside of your education, and how have they helped you develop as an engineer?

@@ -83,8 +83,11 @@ London · you@example.com · ...      <- your contact details
 
 Every time you commit, your CV is checked automatically.
 
-1. Click the ✅ or ❌ next to your latest commit (or the **Actions** tab, then the latest run).
-2. Scroll down to **CV feedback**.
+1. In your repository, click the **Actions** tab (top of the page).
+2. Click the latest run, at the top of the list.
+3. Scroll down to the **CV feedback** box.
+
+Tip: bookmark your repository's Actions page, e.g. `github.com/ImperialCollegeLondon/your-name-cv/actions`.
 
 It tells you about, for example:
 

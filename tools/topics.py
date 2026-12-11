@@ -10,7 +10,7 @@ import sys
 
 
 def load_topics(path):
-    """Returns (cohort, [{"n", "date", "end", "topic", "task"}, ...]). Each week ends the day before the next."""
+    """Returns (cohort, [{"n", "date", "end", "topic", "questions"}, ...]). Each week ends the day before the next."""
     import yaml
     data = yaml.safe_load(open(path, encoding="utf-8"))
     weeks = sorted(data.get("weeks", []), key=lambda w: str(w["date"]))
@@ -19,21 +19,41 @@ def load_topics(path):
         start = dt.date.fromisoformat(str(w["date"]))
         end = (dt.date.fromisoformat(str(weeks[i + 1]["date"])) if i + 1 < len(weeks)
                else start + dt.timedelta(days=7)) - dt.timedelta(days=1)
+        q = w.get("question") or []
         out.append({"n": i + 1, "date": start, "end": end, "topic": str(w["topic"]),
-                    "task": str(w.get("task", "")).strip()})
+                    "questions": [str(x).strip() for x in (q if isinstance(q, list) else [q])]})
     return str(data.get("cohort", "")), out
 
 
 def page(cohort, weeks):
     lines = ["# Weekly topics", "",
-             "After each lecture, update your CV with what you've learned. Small changes every week "
-             "are better than a big rewrite at the end.", "",
-             "| Week | Lecture | Topic | On your CV this week |", "|---|---|---|---|"]
+             "Each lecture covers a topic that engineering employers care about. "
+             "**After each lecture, do three things:**", "",
+             "1. **Show it on your CV.** Make sure your CV has a project or experience that shows this topic. "
+             "If it hasn't, add one: a university project, a placement, a club, a part-time job, volunteering… "
+             "they all count.",
+             "2. **Give the details on your website.** Your CV only has room for a line or two. Add a page about "
+             "that project (see [the guide, step 9](guide.md#add-pages-and-pictures)): what you did, how, and "
+             "what happened.",
+             "3. **Practise the interview question.** Interviewers pick something from your CV and ask you to "
+             "tell them more. Prepare a 2-minute answer about your project using **STAR**, and say it out loud.",
+             "",
+             "| Week | Lecture | Topic | Interview question to practise |", "|---|---|---|---|"]
     for w in weeks:
-        task = w["task"].replace("|", "\\|")
-        lines.append(f"| {w['n']} | {w['date']:%a %-d %b} | **{w['topic']}** | {task} |")
-    lines += ["", "Stuck? See the [student guide](guide.md), or ask Copilot for ideas "
-                  "(step 7 of the guide). Then check every word yourself."]
+        qs = "<br><br>".join(q.replace("|", "\\|") for q in w["questions"])
+        lines.append(f"| {w['n']} | {w['date']:%a %-d %b} | **{w['topic']}** | {qs} |")
+    lines += ["",
+              "## Answering with STAR", "",
+              "- **Situation:** where and when? Set the scene in a sentence or two.",
+              "- **Task:** what needed doing, and what was your part?",
+              "- **Action:** what did *you* do? Most of your answer goes here. Say \"I\", not \"we\".",
+              "- **Result:** what happened? Use numbers if you can. What did you learn?", "",
+              "## Practise with Copilot", "",
+              "Open your repository, click the **Copilot** icon and paste in:", "",
+              "> Act as an interviewer for a graduate mechanical engineering job. Ask me this question: "
+              "\"[the question]\". Wait for my answer. Then give me feedback using the STAR method, and ask me "
+              "one follow-up question.", "",
+              "Then type your answer as you would say it. Better still, also practise out loud with a friend.", ""]
     return "\n".join(lines) + "\n"
 
 

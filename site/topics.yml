@@ -5,7 +5,8 @@
 # date:     the lecture day, YYYY-MM-DD. The topic's week runs from this date until the next lecture.
 # topic:    shown to students and as a column on the dashboard.
 # question: the interview question(s) to practise that week. One, or a list of several.
-#           (Drafted by Claude as typical graduate engineering interview questions: edit freely.)
+# self_study: (optional) an activity for students to do that week. One, or a list of several.
+#           Markdown works, e.g. [a link](https://example.com). Leave it out if there isn't one.
 
 cohort: 2027
 

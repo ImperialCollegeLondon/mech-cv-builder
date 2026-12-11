@@ -9,6 +9,11 @@ import datetime as dt
 import sys
 
 
+def as_list(v):
+    """A YAML value that may be missing, one item, or a list -> list of strings."""
+    return [str(x).strip() for x in (v if isinstance(v, list) else [v] if v else [])]
+
+
 def load_topics(path):
     """Returns (cohort, [{"n", "date", "end", "topic", "questions"}, ...]). Each week ends the day before the next."""
     import yaml
@@ -19,9 +24,8 @@ def load_topics(path):
         start = dt.date.fromisoformat(str(w["date"]))
         end = (dt.date.fromisoformat(str(weeks[i + 1]["date"])) if i + 1 < len(weeks)
                else start + dt.timedelta(days=7)) - dt.timedelta(days=1)
-        q = w.get("question") or []
         out.append({"n": i + 1, "date": start, "end": end, "topic": str(w["topic"]),
-                    "questions": [str(x).strip() for x in (q if isinstance(q, list) else [q])]})
+                    "questions": as_list(w.get("question")), "self_study": as_list(w.get("self_study"))})
     return str(data.get("cohort", "")), out
 
 
@@ -38,10 +42,19 @@ def page(cohort, weeks):
              "3. **Practise the interview question.** Interviewers pick something from your CV and ask you to "
              "tell them more. Prepare a 2-minute answer about your project using **STAR**, and say it out loud.",
              "",
-             "| Week | Lecture | Topic | Interview question to practise |", "|---|---|---|---|"]
+             "## Overview", "",
+             "| Week | Lecture | Topic |", "|---|---|---|"]
     for w in weeks:
-        qs = "<br><br>".join(q.replace("|", "\\|") for q in w["questions"])
-        lines.append(f"| {w['n']} | {w['date']:%a %-d %b} | **{w['topic']}** | {qs} |")
+        lines.append(f"| {w['n']} | {w['date']:%a %-d %b} | [{w['topic']}](#week-{w['n']}) |")
+    for w in weeks:
+        lines += ["", f"## Week {w['n']}: {w['topic']} {{#week-{w['n']}}}", "",
+                  f"*Lecture: {w['date']:%A %-d %B %Y}*", ""]
+        for one, many, items in (("Interview question", "Interview questions", w["questions"]),
+                                 ("Self-study", "Self-study", w["self_study"])):
+            if len(items) == 1:
+                lines += [f"**{one}:** {items[0]}", ""]
+            elif items:
+                lines += [f"**{many}:**", ""] + [f"- {x}" for x in items] + [""]
     lines += ["",
               "## Answering with STAR", "",
               "- **Situation:** where and when? Set the scene in a sentence or two.",

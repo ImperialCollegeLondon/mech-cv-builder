@@ -31,8 +31,8 @@ def load_topics(path):
 
 def page(cohort, weeks):
     lines = ["# Weekly topics", "",
-             "Each lecture covers a topic that engineering employers care about. "
-             "**After each lecture, do three things:**", "",
+             "Each activity covers a topic that engineering employers care about. "
+             "**After each activity, do three things:**", "",
              "1. **Show it on your CV.** Make sure your CV has a project or experience that shows this topic. "
              "If it hasn't, add one: a university project, a placement, a club, a part-time job, volunteering… "
              "they all count.",
@@ -42,10 +42,10 @@ def page(cohort, weeks):
              "3. **Practise the interview question.** Interviewers pick something from your CV and ask you to "
              "tell them more. Prepare a 2-minute answer about your project using **STAR**, and say it out loud.",
              "",
-             "| Lecture | Topic | Interview question to practise | Self-study |",
+             "| Activity | Topic | Self-study | Interview question to practise |",
              "|------|----------|------------------------------|------------------------------|"]
     for w in weeks:
-        cells = ["<br><br>".join(x.replace("|", "\\|") for x in items) for items in (w["questions"], w["self_study"])]
+        cells = ["<br><br>".join(x.replace("|", "\\|") for x in items) for items in (w["self_study"], w["questions"])]
         lines.append(f"| {w['date']:%-d %b} | **{w['topic']}** | {cells[0]} | {cells[1]} |")
     lines += ["",
               "## Answering with STAR", "",

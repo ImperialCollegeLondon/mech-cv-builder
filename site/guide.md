@@ -144,7 +144,7 @@ GitHub has an AI assistant, **Copilot**, built in. It can draft and improve your
 
 ## 8. Every week: weekly topics
 
-Each lecture covers a topic that engineering employers care about, such as decisions, quality, EDI or teamwork. After each lecture:
+Each week's activity covers a topic that engineering employers care about, such as decisions, quality, EDI or teamwork. After each activity:
 
 1. **Make sure a project on your CV shows that topic.** Add one if needed.
 2. **Give the details on a page** of your website (step 9).

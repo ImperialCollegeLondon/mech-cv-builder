@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$pagetitle$</title>
 <link rel="stylesheet" href="${root}theme.css?v=$stamp$">
+<style>
+.to-top { float: right; font-size: .75rem; font-weight: normal; letter-spacing: normal; text-transform: none; opacity: .7; text-decoration: none; }
+.to-top:hover { opacity: 1; }
+@media print { .to-top { display: none; } }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -16,6 +21,16 @@ $if(pdf)$<a class="pdf-link" href="${root}$pdf$">Download PDF</a>$endif$
 <main>
 $body$
 </main>
+<script>
+// On long pages, add a small "back to top" link to each section heading.
+if (document.body.scrollHeight > 2.5 * window.innerHeight) {
+  document.querySelectorAll("main h2").forEach(function (h) {
+    var a = document.createElement("a");
+    a.href = "#"; a.className = "to-top"; a.textContent = "↑ Top";
+    h.appendChild(a);
+  });
+}
+</script>
 <footer class="site-footer">Made with <a href="https://github.com/ImperialCollegeLondon/mech-cv-builder">mech-cv-builder</a></footer>
 </body>
 </html>

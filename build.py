@@ -128,6 +128,8 @@ def check_markdown(src, rel, text, base=None):
         note("warning", f"{rel} is still the example page from the template. Rewrite it about one of "
                         "your own projects (and rename it), or delete it and its link in cv.md.", rel)
     for m in re.finditer(r"(?<!!)\[[^\]]*\]\(\s*<?([^)\s>#]+\.md)", body):
+        if re.match(r"^[a-z][a-z0-9+.-]*:", m.group(1), re.I):
+            continue  # a web link (e.g. to a file on GitHub), not one of the student's pages
         if not (base / m.group(1)).exists():
             note("warning", f"Link to a page that doesn't exist: `{m.group(1)}`.", rel)
 

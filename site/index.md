@@ -1,25 +1,22 @@
-# Your CV, on GitHub
+# Welcome to the Mech CV builder
 
 **For Mechanical Engineering students at Imperial College London.**
 
-You'll keep your CV in your own GitHub repository. You write it in one simple text file. Every time you save a change, it turns into:
+Manage your CV in your own GitHub repository. You edit simple text files, with AI assistance. Every time you save a change, it turns into:
 
 - a **PDF** to send to employers, and
 - your own **website**: your CV, plus extra pages about your projects, experience or anything else you want to show.
 
-You'll update it every week as we cover new topics in the module, so by the end you'll have a CV you're proud of, and a record of how it improved.
+You should update your CV every week as we cover new topics in the module. You can also create tailored CVs for specific jobs (we recommend this!)
 
-## Start here
+Initially this repository is _private_, so your PDF CVs and website are not visible to anyone except those with repository access. You can optionally make it public (see step 12 in the guide).
 
-- **[Student guide](guide.md)**: getting set up and editing your CV, step by step.
-- **[Weekly topics](topics.md)**: what to add to your CV after each lecture.
-- **[Themes](themes.md)**: the designs you can choose from.
+For next steps, see the **[Student guide](guide.md)** getting set up and editing your CV, step by step.
 
-## Why GitHub?
+## Notes 
 
-- You don't install anything. Everything happens in your web browser.
-- Your CV is private until you choose to publish your website.
-- Engineers use version control every day. This is a gentle first step, and it looks good on a CV too.
+- While your CV is in this repository, it will feed from templates built by Imperial and activity will be monitored by admins
+- If you copy this repository to a private source then you can keep editing beyond your time at Imperial, but will not receive updates or monitoring from the admins
 
 ## For other staff
 

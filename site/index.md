@@ -13,11 +13,6 @@ Initially this repository is _private_, so your PDF CVs and website are not visi
 
 For next steps, see the **[Student guide](guide.md)** getting set up and editing your CV, step by step.
 
-## Notes 
-
-- While your CV is in this repository, it will feed from templates built by Imperial and activity will be monitored by admins
-- If you copy this repository to a private source then you can keep editing beyond your time at Imperial, but will not receive updates or monitoring from the admins
-
 ## For other staff
 
 Everything here is open source (MIT licence) and free to reuse: see [mech-cv-builder on GitHub](https://github.com/ImperialCollegeLondon/mech-cv-builder).

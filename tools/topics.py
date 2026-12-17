@@ -45,7 +45,7 @@ def page(cohort, weeks):
              "| Activity | Topic | Self-study | Interview question to practise |",
              "|------|----------|------------------------------|------------------------------|"]
     for w in weeks:
-        cells = ["<br><br>".join(x.replace("|", "\\|") for x in items) for items in (w["self_study"], w["questions"])]
+        cells = ["<br><br>".join(x.replace("|", "\\|").replace("\n", "<br>") for x in items) for items in (w["self_study"], w["questions"])]
         lines.append(f"| {w['date']:%-d %b} | **{w['topic']}** | {cells[0]} | {cells[1]} |")
     lines += ["",
               "## Answering with STAR", "",
@@ -63,7 +63,16 @@ def page(cohort, weeks):
 
 
 if __name__ == "__main__":
+    import yaml
     src, dest = (sys.argv[1:3] + ["site/topics.yml", "site/topics.md"][len(sys.argv[1:3]):])
-    cohort, weeks = load_topics(src)
+    try:
+        cohort, weeks = load_topics(src)
+    except yaml.YAMLError as e:
+        mark = getattr(e, "problem_mark", None)
+        where = f" near line {mark.line + 1}" if mark else ""
+        print(f"::error::Problem in {src}{where}: {getattr(e, 'problem', e)}.\n"
+              "Tip: if a line contains a colon followed by a space (e.g. 'videos: ...'), "
+              "put the whole text in \"double quotes\".")
+        sys.exit(1)
     open(dest, "w", encoding="utf-8").write(page(cohort, weeks))
     print(f"{dest}: {len(weeks)} weeks, cohort {cohort}")

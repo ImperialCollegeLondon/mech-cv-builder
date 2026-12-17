@@ -29,7 +29,13 @@ weeks:
   - date: 2027-01-28
     topic: EDI in engineering
     question: Tell me about a time you worked with people whose backgrounds or views were different from yours. How did you make sure everyone could contribute?
-    self_study: TBC
+    self_study: |
+      1. Complete [EDI essentials training](https://www.marshallacm.co.uk/ClientScorm/imperial/EDI/130121/scormcontent/index.html#/) (60 mins, but you should have already done it)
+      2. Watch ONE of these videos:
+      – [Socio-economic background](https://www.youtube.com/watch?v=Q9FN2vLG0G0)
+      – [Group work](https://www.youtube.com/watch?v=AOYxdLUJC6I)
+      – [Microaggressions](https://www.youtube.com/watch?v=XvFoX2KFn-E)
+      – [Underrepresentation](https://www.youtube.com/watch?v=sifQ0HbBjME)
 
   - date: 2027-02-04
     topic: Teamwork
